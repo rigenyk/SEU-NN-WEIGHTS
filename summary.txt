@@ -1,0 +1,35 @@
+Baseline accuracy: 97.44%
+Weights: 109184 float32 words
+Seed: 0
+bit  0 (mantissa) mean acc  97.44%  masked 100.0%  SDC   0.0%  detected   0.0%
+bit  1 (mantissa) mean acc  97.44%  masked 100.0%  SDC   0.0%  detected   0.0%
+bit  2 (mantissa) mean acc  97.44%  masked 100.0%  SDC   0.0%  detected   0.0%
+bit  3 (mantissa) mean acc  97.44%  masked 100.0%  SDC   0.0%  detected   0.0%
+bit  4 (mantissa) mean acc  97.44%  masked 100.0%  SDC   0.0%  detected   0.0%
+bit  5 (mantissa) mean acc  97.44%  masked 100.0%  SDC   0.0%  detected   0.0%
+bit  6 (mantissa) mean acc  97.44%  masked 100.0%  SDC   0.0%  detected   0.0%
+bit  7 (mantissa) mean acc  97.44%  masked 100.0%  SDC   0.0%  detected   0.0%
+bit  8 (mantissa) mean acc  97.44%  masked 100.0%  SDC   0.0%  detected   0.0%
+bit  9 (mantissa) mean acc  97.44%  masked 100.0%  SDC   0.0%  detected   0.0%
+bit 10 (mantissa) mean acc  97.44%  masked 100.0%  SDC   0.0%  detected   0.0%
+bit 11 (mantissa) mean acc  97.44%  masked 100.0%  SDC   0.0%  detected   0.0%
+bit 12 (mantissa) mean acc  97.44%  masked 100.0%  SDC   0.0%  detected   0.0%
+bit 13 (mantissa) mean acc  97.44%  masked 100.0%  SDC   0.0%  detected   0.0%
+bit 14 (mantissa) mean acc  97.44%  masked 100.0%  SDC   0.0%  detected   0.0%
+bit 15 (mantissa) mean acc  97.44%  masked 100.0%  SDC   0.0%  detected   0.0%
+bit 16 (mantissa) mean acc  97.44%  masked 100.0%  SDC   0.0%  detected   0.0%
+bit 17 (mantissa) mean acc  97.44%  masked  99.0%  SDC   1.0%  detected   0.0%
+bit 18 (mantissa) mean acc  97.44%  masked 100.0%  SDC   0.0%  detected   0.0%
+bit 19 (mantissa) mean acc  97.44%  masked 100.0%  SDC   0.0%  detected   0.0%
+bit 20 (mantissa) mean acc  97.44%  masked 100.0%  SDC   0.0%  detected   0.0%
+bit 21 (mantissa) mean acc  97.44%  masked  99.0%  SDC   1.0%  detected   0.0%
+bit 22 (mantissa) mean acc  97.44%  masked  92.0%  SDC   8.0%  detected   0.0%
+bit 23 (exponent) mean acc  97.44%  masked  92.0%  SDC   8.0%  detected   0.0%
+bit 24 (exponent) mean acc  97.44%  masked  87.0%  SDC  13.0%  detected   0.0%
+bit 25 (exponent) mean acc  97.43%  masked  25.0%  SDC  75.0%  detected   0.0%
+bit 26 (exponent) mean acc  97.44%  masked  78.0%  SDC  22.0%  detected   0.0%
+bit 27 (exponent) mean acc  97.44%  masked  88.0%  SDC  12.0%  detected   0.0%
+bit 28 (exponent) mean acc  97.44%  masked  86.0%  SDC  14.0%  detected   0.0%
+bit 29 (exponent) mean acc  97.44%  masked  87.0%  SDC  13.0%  detected   0.0%
+bit 30 (exponent) mean acc  56.60%  masked   0.0%  SDC  96.0%  detected   4.0%
+bit 31 (sign    ) mean acc  97.44%  masked  72.0%  SDC  28.0%  detected   0.0%
