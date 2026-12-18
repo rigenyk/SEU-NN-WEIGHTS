@@ -16,7 +16,7 @@ Software fault-injection simulation testing how single event upsets (SEUs) in FP
 ## Running the Code
 Open `seu_nn.ipynb` in Google Colab: https://colab.research.google.com/drive/1ZrkKUCJAR89f8gsnILLBegf1I8qT3ABu?usp=sharing
 
-Select **Runtime > Run all** (CPU is fine, MNIST downloads automatically). Results save to `results/`. Random seed is fixed to `0` for reproducibility.
+Select **Runtime > Run all** (CPU is fine, MNIST downloads automatically). Results save to `results/`. Random seed is fixed to `0`. A rerun on different Colab hardware can differ slightly from our saved results in `src/` (e.g. baseline 97.35% vs. 97.44%).
 
 To regenerate the slide figures locally from the saved data:
 ```bash
