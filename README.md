@@ -1,66 +1,34 @@
-# What happens when radiation flips bits in a neural network?
+# SEU Fault Injection in Neural Network Weights
 
-Final mini project for ENGR-E399/599 (Microelectronics Radiation Effects and Reliability) at Indiana University.
-By Logan Shaffer and Rice Genyk.
+Final mini project for ENGR-E399/599 (Microelectronics Radiation Effects and Reliability), Indiana University.  
+Logan Shaffer, Rice Genyk
 
-## The short version
+Software fault-injection simulation testing how single event upsets (SEUs) in FP32 weights affect an MNIST classifier, and comparing SEC-DED Hamming (39,32) and selective TMR (sign + exponent bits) as mitigations.
 
-Radiation can flip a stored bit from 0 to 1 (or 1 to 0). That's called a single event upset, or SEU. We wanted to see what that does to a neural network, since its weights just sit in memory the whole time it runs.
+## Files
+- `seu_nn.ipynb` - Main notebook: trains the MNIST model, runs all three fault-injection experiments, and outputs plots/CSVs.
+- `make_slide_figures.py` - Regenerates the presentation figures from the saved CSV data.
+- `src/` - Raw experiment CSVs, generated plots, and `summary.txt`.
+- `slide_figures/` - Figures used in the presentation deck.
+- `slides/SEU_NN_Weights_Slides.pdf` - Final presentation slides.
+- `lab_notebook.pdf` - Project lab notebook.
 
-So we trained a small network to read handwritten digits (the MNIST dataset), flipped bits in its weights on purpose, and watched what happened to its accuracy. Then we tried two ways to protect the weights.
+## Running the Code
+Open `seu_nn.ipynb` in Google Colab: https://colab.research.google.com/drive/1ZrkKUCJAR89f8gsnILLBegf1I8qT3ABu?usp=sharing
 
-## What we found
+Select **Runtime > Run all** (CPU is fine, MNIST downloads automatically). Results save to `results/`. Random seed is fixed to `0` for reproducibility.
 
-- The network starts at **97.44%** accuracy.
-- Almost all the damage comes from **one bit**: bit 30, the top exponent bit. One flip there drops accuracy to 56.6% on average, and as low as 8.9%. Flips in the other 31 bits barely do anything.
-- The damage is almost always **silent**. Only 0.5% of exponent flips caused an error you could actually catch (a NaN or Inf).
-- About **300 random flips** is enough to push the network down to random guessing (around 11%).
-- **SEC-DED Hamming code** (21.9% extra memory) fixed every single-bit flip, even with 1,000 of them.
-- **Selective TMR** (56.3% extra memory, protecting just the sign and exponent bits) did better when two neighboring bits flipped at once: 96.1% vs. 92.3% accuracy after 1,000 hits.
+To regenerate the slide figures locally from the saved data:
+```bash
+python make_slide_figures.py src slide_figures
+```
 
-## What's in here
+## Summary of Results
+- Baseline accuracy: 97.44%
+- Single-bit sensitivity (3,200 runs): Bit 30 (MSB of exponent) accounts for almost all accuracy loss (56.6% mean, 8.9% worst case). Only 0.5% of exponent flips produced detectable NaN/Inf outputs; the rest caused silent data corruption.
+- Multi-bit upsets: ~300 random flips degrade the network to random guessing (~11%).
+- Mitigations: SEC-DED (21.9% memory overhead) corrected 100% of single-bit flips up to 1,000 hits. Under 2-bit adjacent upsets, selective TMR (56.3% overhead) retained 96.1% accuracy vs. 92.3% for SEC-DED at 1,000 hits.
 
-| File | What it is |
-|---|---|
-| `seu_nn.ipynb` | All the code. Trains the network, runs the three experiments, and makes the graphs. |
-| `src/` | Our results: 4 graphs, 3 CSV files of raw data, and `summary.txt` |
-| `slides/SEU_NN_Weights_Slides.pdf` | Our final slides |
-| `lab_notebook.pdf` | Our dated lab notebook |
-| `make_slide_figures.py` | Redraws the graphs for the slides from the CSVs |
-| `slide_figures/` | The graphs we used in the slides |
-
-## How to run it
-
-1. Open the notebook in Google Colab: https://colab.research.google.com/drive/1t6H3iG-VHfT77wVvUQkuLNVtdsb5lZTj
-2. Click **Runtime → Run all**. No GPU needed. MNIST downloads by itself.
-3. Give it a few minutes. When it's done, the graphs and data show up in a `results/` folder (Files on the left side of Colab).
-
-We used a fixed random seed (0), so you should get the same numbers we did.
-
-To redraw the slide graphs from our saved data: `python make_slide_figures.py src slide_figures`
-
-## The three experiments
-
-1. **Which bit matters?** We flipped each of the 32 bits in 100 random weights, one at a time (3,200 runs).
-2. **How many flips does it take?** We threw 1 to 1,000 random bit flips at the weights, 30 runs each.
-3. **Do the fixes work?** We compared no protection, SEC-DED and selective TMR against 10 to 1,000 single-bit and two-bit hits, 20 runs each.
-
-## A few terms
-
-- **Sign / exponent / mantissa:** the three parts of a 32-bit float. Bit 31 is the sign, bits 30–23 are the exponent (the scale), and bits 22–0 are the mantissa (the precise digits).
-- **Masked:** the flip didn't change any of the network's answers.
-- **Silent data corruption (SDC):** some answers changed, and nothing warned us.
-- **Detected:** the network spat out NaN or Inf, which a simple check would catch.
-- **SEC-DED Hamming (39,32):** adds 7 check bits to each 32-bit weight. Fixes any 1-bit error and catches any 2-bit error. If it catches a 2-bit error, we set that weight to 0.
-- **Selective TMR:** keeps 3 copies of the sign and exponent bits and takes a majority vote when reading them.
-
-## Limits
-
-This is a software simulation. It doesn't model the actual physics of a particle hitting a chip, and we only flipped bits in the weights (not in the logic or anywhere else). It's also one small network, so bigger ones could behave differently.
-
-## Who did what
-
-- **Logan Shaffer:** code, experiments, slides
-- **Rice Genyk:** research, background, slides
-
-Built with Python, PyTorch, NumPy, Matplotlib and Google Colab.
+## Contributions
+- Logan Shaffer: simulation code, experiments, slides
+- Rice Genyk: background research, slides
